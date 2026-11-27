@@ -37,10 +37,11 @@ btn.addEventListener("click", async () => {
   status.textContent = "Wysyłam…";
   try {
     const time = new Date().toLocaleString("pl-PL");
-    const res = await fetch("https://ntfy.sh/" + TOPIC, {
+    const url = "https://ntfy.sh/" + TOPIC
+      + "?title=" + encodeURIComponent("Nowe kliknięcie") + "&tags=bell";
+    const res = await fetch(url, {
       method: "POST",
-      body: "Ktoś kliknął przycisk! (" + time + ")",
-      headers: { "Title": "Nowe kliknięcie", "Tags": "bell" }
+      body: "Ktoś kliknął przycisk! (" + time + ")"
     });
     if (!res.ok) throw new Error(res.status);
     try { localStorage.setItem("lastClick", Date.now()); } catch {}
